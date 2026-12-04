@@ -1,0 +1,6 @@
+# IP do seu PC: fica só no seu Mac
+ip-do-pc.txt
+# binário compilado
+xbox360
+.DS_Store
+__pycache__/
