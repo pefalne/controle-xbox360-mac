@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  receptor:
+    name: Receptor do PC (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile pc/receptor.pyw
+
+  script:
+    name: Script do Mac (sintaxe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get install -y zsh
+      - run: zsh -n "Controle no PC.command"
+
+  mac:
+    name: Compila no macOS
+    runs-on: macos-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - run: make
+      - run: ./xbox360 2>&1 | grep -q Uso
+
+  tudo-certo:
+    name: Tudo certo
+    if: always()
+    needs: [receptor, script]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          [ "${{ needs.receptor.result }}" = success ] && [ "${{ needs.script.result }}" = success ]
