@@ -17,8 +17,8 @@ jobs:
     name: Receptor do PC (Python)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python -m py_compile pc/receptor.pyw
@@ -27,7 +27,7 @@ jobs:
     name: Script do Mac (sintaxe)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: sudo apt-get install -y zsh
       - run: zsh -n "Controle no PC.command"
 
@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 20
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: make
       - run: ./xbox360 2>&1 | grep -q Uso
 
